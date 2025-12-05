@@ -1,0 +1,58 @@
+
+type Product {
+  id: ID!
+  sku: String!
+  name: String!
+  price: Float!
+  stock: Int!
+  reviews: [Review]
+}
+
+type User {
+  id: ID!
+  email: String!
+  fullName: String!
+  orders: [Order]
+}
+
+type Order {
+  id: ID!
+  totalAmount: Float!
+  status: String!
+  items: [OrderItem]
+}
+
+type OrderItem {
+  product: Product!
+  quantity: Int!
+  priceAtPurchase: Float!
+}
+
+type Review {
+  rating: Int!
+  comment: String
+}
+
+
+input ProductFilterInput {
+  minPrice: Float
+  maxPrice: Float
+  category: String
+}
+
+
+type Query {
+  product(id: ID!): Product
+
+  products(
+    filter: ProductFilterInput,
+    limit: Int = 10,
+    offset: Int = 0
+  ): [Product]!
+
+  me: User
+}
+
+type Mutation {
+  createOrder(productIds: [ID!]!): Order
+}
